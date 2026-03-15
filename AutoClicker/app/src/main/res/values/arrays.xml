@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="touch_methods">
+        <item>无障碍服务 (推荐)</item>
+        <item>ADB 命令</item>
+    </string-array>
+    <string-array name="touch_method_values">
+        <item>accessibility</item>
+        <item>adb</item>
+    </string-array>
+</resources>

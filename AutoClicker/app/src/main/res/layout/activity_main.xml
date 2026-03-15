@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a1a2e"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- 标题 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🪲 自动点击器"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- 权限状态卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#16213e"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚠️ 权限状态"
+                android:textColor="#ff6b6b"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_check_accessibility"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:text="无障碍"
+                    android:textSize="12sp"
+                    android:backgroundTint="#0f3460"
+                    android:layout_marginEnd="4dp"/>
+
+                <Button
+                    android:id="@+id/btn_check_overlay"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:text="悬浮窗"
+                    android:textSize="12sp"
+                    android:backgroundTint="#0f3460"
+                    android:layout_marginEnd="4dp"/>
+
+                <Button
+                    android:id="@+id/btn_check_permission"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:text="检查权限"
+                    android:textSize="12sp"
+                    android:backgroundTint="#e94560"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 参数设置卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#16213e"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚙️ 点击参数"
+                android:textColor="#4ecdc4"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- 点击间隔 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="间隔 (ms):"
+                    android:textColor="#a8a8a8"
+                    android:textSize="14sp"
+                    android:gravity="center_vertical"/>
+
+                <EditText
+                    android:id="@+id/et_interval"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="#0f3460"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#666"
+                    android:paddingStart="12dp"
+                    android:inputType="number"/>
+            </LinearLayout>
+
+            <!-- 点击时长 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="点击时长 (ms):"
+                    android:textColor="#a8a8a8"
+                    android:textSize="14sp"
+                    android:gravity="center_vertical"/>
+
+                <EditText
+                    android:id="@+id/et_duration"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="#0f3460"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#666"
+                    android:paddingStart="12dp"
+                    android:inputType="number"/>
+            </LinearLayout>
+
+            <!-- 重复次数 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="重复次数:"
+                    android:textColor="#a8a8a8"
+                    android:textSize="14sp"
+                    android:gravity="center_vertical"/>
+
+                <EditText
+                    android:id="@+id/et_repeat"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="#0f3460"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#666"
+                    android:paddingStart="12dp"
+                    android:inputType="number"/>
+            </LinearLayout>
+
+            <!-- 轮次间隔 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="轮次间隔 (ms):"
+                    android:textColor="#a8a8a8"
+                    android:textSize="14sp"
+                    android:gravity="center_vertical"/>
+
+                <EditText
+                    android:id="@+id/et_round_interval"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="#0f3460"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#666"
+                    android:paddingStart="12dp"
+                    android:inputType="number"/>
+            </LinearLayout>
+
+            <!-- 偏移范围 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="100dp"
+                    android:layout_height="wrap_content"
+                    android:text="偏移范围 (px):"
+                    android:textColor="#a8a8a8"
+                    android:textSize="14sp"
+                    android:gravity="center_vertical"/>
+
+                <EditText
+                    android:id="@+id/et_offset_range"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="#0f3460"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#666"
+                    android:paddingStart="12dp"
+                    android:inputType="number"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 随机选项卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#16213e"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🎲 随机模拟"
+                android:textColor="#f39c12"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <CheckBox
+                android:id="@+id/check_random_offset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="随机位置偏移 (模拟手指)"
+                android:textColor="#FFFFFF"
+                android:buttonTint="#4ecdc4"/>
+
+            <CheckBox
+                android:id="@+id/check_random_order"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="随机点击顺序"
+                android:textColor="#FFFFFF"
+                android:buttonTint="#4ecdc4"/>
+        </LinearLayout>
+
+        <!-- 点击点管理 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btn_add_point"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:text="➕ 添加点击点"
+                android:textSize="14sp"
+                android:backgroundTint="#4ecdc4"
+                android:textColor="#1a1a2e"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/btn_clear_points"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:text="🗑️ 清除全部"
+                android:textSize="14sp"
+                android:backgroundTint="#e94560"
+                android:textColor="#FFFFFF"/>
+        </LinearLayout>
+
+        <!-- 点数显示 -->
+        <TextView
+            android:id="@+id/tv_point_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="点击点: 0"
+            android:textColor="#a8a8a8"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- 点击点列表 -->
+        <LinearLayout
+            android:id="@+id/points_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#0f3460"
+            android:padding="8dp"
+            android:layout_marginBottom="16dp"
+            android:minHeight="80dp"/>
+
+        <!-- 状态显示 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tv_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔴 已停止"
+                android:textColor="#ff6b6b"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <!-- 统计显示 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tv_click_count"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="点击次数: 0"
+                android:textColor="#a8a8a8"
+                android:textSize="14sp"
+                android:gravity="center"/>
+
+            <TextView
+                android:id="@+id/tv_round_count"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="轮次: 0"
+                android:textColor="#a8a8a8"
+                android:textSize="14sp"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <!-- 控制按钮 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btn_start"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="▶ 开始点击"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:backgroundTint="#27ae60"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/btn_stop"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:text="⏹ 停止"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:backgroundTint="#e74c3c"
+                android:textColor="#FFFFFF"
+                android:enabled="false"/>
+        </LinearLayout>
+
+        <!-- 设置按钮 -->
+        <Button
+            android:id="@+id/btn_settings"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="⚙️ 悬浮窗权限设置"
+            android:backgroundTint="#0f3460"
+            android:textColor="#4ecdc4"/>
+
+    </LinearLayout>
+</ScrollView>

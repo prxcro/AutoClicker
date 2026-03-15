@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">自动点击器</string>
+    <string name="start">开始</string>
+    <string name="stop">停止</string>
+    <string name="settings">设置</string>
+    <string name="interval">间隔</string>
+    <string name="repeat_count">重复次数</string>
+    <string name="position_x">X 坐标</string>
+    <string name="position_y">Y 坐标</string>
+    <string name="capture_position">点击屏幕获取位置</string>
+    <string name="status_running">运行中</string>
+    <string name="status_stopped">已停止</string>
+    <string name="accessibility_description">自动点击器需要无障碍服务权限来执行自动点击操作。启用后，您可以在设置中配置点击位置、间隔时间等参数。</string>
+</resources>
